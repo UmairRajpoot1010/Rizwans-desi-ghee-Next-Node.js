@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, MessageCircle, Send, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageCircle, Send, Clock,MessageSquare } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 export function ContactPage() {
   const [formData, setFormData] = useState({
@@ -50,9 +51,13 @@ export function ContactPage() {
               onClick={handleWhatsApp}
               className="bg-white p-8 rounded-3xl shadow-2xl border border-[#E6B65C]/20 hover:shadow-xl transition-all text-left group"
             >
-              <div className="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <MessageCircle className="w-8 h-8 text-white" />
-              </div>
+            <div className="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <span className="text-white">
+            <FaWhatsapp size={40} />
+              </span>
+            </div>
+
+
               <h3 className="text-xl text-[#6B4A1E] mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
                 WhatsApp
               </h3>

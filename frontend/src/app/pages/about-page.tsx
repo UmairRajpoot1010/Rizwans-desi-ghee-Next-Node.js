@@ -1,6 +1,7 @@
 import { Heart, Award, Users, Leaf, TrendingUp, Sprout } from 'lucide-react';
 import milk from '@/assets/milk.jpg';
 import cow from '@/assets/cow.jpg';
+import { FaWhatsapp } from 'react-icons/fa';
 
 // Video served from public folder
 const COW_VIDEO_SRC = '/cow-grazing.mp4';
@@ -316,6 +317,16 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+      <button
+              type="button"
+              onClick={() => window.open('https://wa.me/923287318269', '_blank')}
+              aria-label="Chat with us on WhatsApp"
+              // Changed rounded-full to rounded-2xl for the square look in your image
+              // Size increased to w-16 h-16 to match your previous design
+              className="hidden md:flex fixed bottom-24 right-4 z-50 w-14 h-14 bg-green-500 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-green-600 transition-all animate-bounce"
+            >
+              <FaWhatsapp size={40} />
+            </button>
     </div>
   );
 }

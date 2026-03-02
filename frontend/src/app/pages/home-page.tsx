@@ -7,6 +7,7 @@ import { ProductImage3D } from '@/app/components/product-image-3d';
 import { HomeProductShowcase } from '@/app/components/home-product-showcase';
 import { TopCollection } from '@/app/components/top-collection';
 import { HeroSlider } from '@/app/components/hero-slider';
+import { FaWhatsapp } from 'react-icons/fa';
 
 export function HomePage() {
   const { setCurrentPage } = useApp();
@@ -146,14 +147,18 @@ export function HomePage() {
       <HomeProductShowcase />
 
       {/* Floating WhatsApp icon */}
-      <button
-        type="button"
-        onClick={() => window.open('https://wa.me/923287318269', '_blank')}
-        aria-label="Chat with us on WhatsApp"
-        className="fixed left-4 bottom-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-white shadow-xl hover:bg-green-600 transition-colors"
-      >
-        <MessageCircle className="h-6 w-6" />
-      </button>
+      {/* Floating WhatsApp icon */}
+<button
+  type="button"
+  onClick={() => window.open('https://wa.me/923287318269', '_blank')}
+  aria-label="Chat with us on WhatsApp"
+  // Changed rounded-full to rounded-2xl for the square look in your image
+  // Size increased to w-16 h-16 to match your previous design
+  className="hidden md:flex fixed bottom-24 right-4 z-50 w-14 h-14 bg-green-500 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-green-600 transition-all animate-bounce"
+>
+  <FaWhatsapp size={40} />
+</button>
+
     </div>
   );
 }

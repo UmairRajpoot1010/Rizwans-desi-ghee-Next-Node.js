@@ -2,6 +2,7 @@
 
 import { useApp } from '@/app/context/app-context';
 import { ShoppingBag } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 export function FavouritesPage() {
   const { favourites, removeFromFavourites, setSelectedProduct, setCurrentPage } = useApp();
@@ -80,6 +81,16 @@ export function FavouritesPage() {
           )}
         </div>
       </section>
+      <button
+              type="button"
+              onClick={() => window.open('https://wa.me/923287318269', '_blank')}
+              aria-label="Chat with us on WhatsApp"
+              // Changed rounded-full to rounded-2xl for the square look in your image
+              // Size increased to w-16 h-16 to match your previous design
+              className="hidden md:flex fixed bottom-24 right-4 z-50 w-14 h-14 bg-green-500 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-green-600 transition-all animate-bounce"
+            >
+              <FaWhatsapp size={40} />
+            </button>
     </div>
   );
 }

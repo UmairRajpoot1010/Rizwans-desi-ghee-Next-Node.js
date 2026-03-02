@@ -629,6 +629,7 @@ export function CheckoutPage() {
           </div>
         </div>
       )}
+      
     </div>
   );
 }

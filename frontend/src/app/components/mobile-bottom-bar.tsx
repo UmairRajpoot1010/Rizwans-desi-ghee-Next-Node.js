@@ -1,6 +1,6 @@
 import { Home, ShoppingBag, ShoppingCart, User, MessageCircle } from 'lucide-react';
 import { useApp } from '@/app/context/app-context';
-
+import { FaWhatsapp } from 'react-icons/fa';
 export function MobileBottomBar() {
   const { setCurrentPage, currentPage, cart, isAuthenticated, setIsAuthOpen, setAuthMode } = useApp();
 
@@ -20,7 +20,9 @@ export function MobileBottomBar() {
         className="fixed bottom-24 right-4 z-50 w-14 h-14 bg-green-500 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-green-600 transition-all md:hidden animate-bounce"
         aria-label="Chat on WhatsApp"
       >
-        <MessageCircle className="w-6 h-6" />
+        <span className="text-white">
+            <FaWhatsapp size={40} />
+              </span>
       </button>
 
       {/* Bottom Navigation Bar */}

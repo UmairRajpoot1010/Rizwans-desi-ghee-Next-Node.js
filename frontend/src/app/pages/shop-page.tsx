@@ -3,8 +3,9 @@ import { Heart, ShoppingCart, SlidersHorizontal } from 'lucide-react';
 import { useApp } from '@/app/context/app-context';
 import { useProducts } from '@/hooks/use-products';
 import type { Product } from '@/app/context/app-context';
+import { FaWhatsapp } from 'react-icons/fa';
 
-const COW_VIDEO_SRC = '/white-cow.mp4';
+const COW_VIDEO_SRC = 'shopvideo.mp4';
 
 export function ShopPage() {
   const { setSelectedProduct, setCurrentPage, addToCart, addToFavourites, removeFromFavourites, isFavourite } = useApp();
@@ -48,24 +49,65 @@ export function ShopPage() {
   const imageForProduct = (p: Product) => p.image || '';
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2]">
-      {/* Page Header with Video Background */}
-      <section className="relative w-full aspect-video md:aspect-video min-h-64 md:min-h-80 overflow-hidden">
+    // <div className="min-h-screen bg-[#FAF7F2]">
+    //   {/* Page Header with Video Background */}
+    //   <section className="relative w-full aspect-video md:aspect-video min-h-64 md:min-h-80 overflow-hidden">
+    //     <video
+    //       autoPlay
+    //       loop
+    //       muted
+    //       playsInline
+    //       className="absolute top-0 left-0 w-full h-full object-cover"
+    //     >
+    //       <source src={COW_VIDEO_SRC} type="video/mp4" />
+    //     </video>
+    //     <div className="absolute inset-0 bg-black/40" />
+    //     <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4 lg:px-8">
+    //       <h1 className="text-2xl md:text-4xl lg:text-5xl mb-2 md:mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+    //         Shop Pure Desi Ghee
+    //       </h1>
+    //       <p className="mt-2 md:mt-4 text-sm md:text-lg" style={{ fontFamily: 'Poppins, sans-serif' }}>
+    //         Choose from our range of premium quality products
+    //       </p>
+    //     </div>
+    //   </section>
+      
+       <div className="min-h-screen bg-[#FAF7F2]">
+      {/* Hero Banner – full-width background video */}
+      <section className="relative w-full aspect-video md:aspect-auto md:min-h-[80vh] min-h-64 overflow-hidden">
+        {/* Background video – full cover, no controls, autoplay, loop, muted, playsInline */}
         <video
+          className="absolute inset-0 w-full h-full object-cover"
           autoPlay
           loop
           muted
           playsInline
-          className="absolute top-0 left-0 w-full h-full object-cover"
+          preload="auto"
+          aria-hidden
+          src={COW_VIDEO_SRC}
         >
           <source src={COW_VIDEO_SRC} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4 lg:px-8">
-          <h1 className="text-2xl md:text-4xl lg:text-5xl mb-2 md:mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Shop Pure Desi Ghee
+        {/* Dark + golden gradient overlay for text readability and desi ghee theme */}
+        <div
+          className="absolute inset-0 z-10"
+          style={{
+            background: 'linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(66, 77, 52, 0.75) 40%, rgba(33, 35, 24, 0.7) 70%, rgba(0,0,0,0.6) 100%)',
+          
+          }}
+        />
+        {/* Centered content above video */}
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4">
+          <h1
+            className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-semibold text-white text-center mb-2 md:mb-4"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+          >
+             Shop Pure Desi Ghee
           </h1>
-          <p className="mt-2 md:mt-4 text-sm md:text-lg" style={{ fontFamily: 'Poppins, sans-serif' }}>
+          <p
+            className="text-base sm:text-lg md:text-2xl text-white/95 text-center max-w-2xl mx-auto"
+            style={{ fontFamily: 'Poppins, sans-serif' }}
+          >
             Choose from our range of premium quality products
           </p>
         </div>
@@ -100,7 +142,7 @@ export function ShopPage() {
                   <div className="space-y-2">
                     {[
                       { value: 'all', label: 'All Prices' },
-                      { value: 'under1000', label: 'Under PKR 1,000' },
+                      // { value: 'under2000', label: 'Under PKR 2,000' },
                       { value: '1000-3000', label: 'PKR 1,000 - PKR 3,000' },
                       { value: 'above3000', label: 'Above PKR 3,000' },
                     ].map((opt) => (
@@ -295,6 +337,16 @@ export function ShopPage() {
           </div>
         </div>
       </section>
+      <button
+        type="button"
+        onClick={() => window.open('https://wa.me/923287318269', '_blank')}
+        aria-label="Chat with us on WhatsApp"
+        // Changed rounded-full to rounded-2xl for the square look in your image
+        // Size increased to w-16 h-16 to match your previous design
+        className="hidden md:flex fixed bottom-24 right-4 z-50 w-14 h-14 bg-green-500 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-green-600 transition-all animate-bounce"
+      >
+        <FaWhatsapp size={40} />
+      </button>
     </div>
   );
 }

@@ -29,7 +29,15 @@ export const metadata = {
     "buy desi ghee online",
     "homemade ghee",
     "buffalo ghee",
-    "cow ghee Pakistan"
+    "cow ghee Pakistan",
+    "buy online desi ghee",
+    "nest",
+    "ghee for cooking",
+    "desi ghee online",
+    "best desi ghee",
+    "natural ghee",
+    "ghee delivery Pakistan",
+    
   ],
   metadataBase: new URL("https://desigheepk.com"),
   openGraph: {
@@ -37,7 +45,7 @@ export const metadata = {
     description:
       "Order 100% pure desi ghee online in Pakistan. No additives, no preservatives.",
     url: "https://desigheepk.com",
-    siteName: "Rizwan’s Desi Ghee",
+    siteName: "Desi Ghee (دیسی گھی) ",
     images: [
       {
         url: "/og-image.jpg",
